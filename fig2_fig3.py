@@ -1,8 +1,9 @@
-"""Figures 2-4 (SciencePlots). Run 06_four_parameter_law.py and 08_slope_errors.py first.
+"""Figures 2 and 3 (SciencePlots). Run 06_four_parameter_law.py and 08_slope_errors.py first.
 Fig. 2: (a) all eight curves with the four-parameter law fitted on D = 0.20-0.38 (solid) and extrapolated to 0.14 and 0.10
 with only the elastic offset adjusted (dashed); (b) [R - R_el(D)]/W(D) against T/T*.
 Fig. 3: (a) 12-32 K slope against D with the out-of-sample point at 0.10 V/nm; (b) elastic offset and inelastic amplitude,
-normalized at D = 0.30 V/nm. Fig. 4: the (beta, eta) map with the field moving the Dirac carriers at fixed beta."""
+normalized at D = 0.30 V/nm.
+Fig. 4 (the (beta, eta) map) is made by fig4_map.py from the numbers of kw_dial.py."""
 import numpy as np, os, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, scienceplots
 from common import load, Ds
 plt.style.use(['science','no-latex']); plt.rcParams.update({'font.size':8,'axes.labelsize':8,'legend.fontsize':6.5})
@@ -43,16 +44,4 @@ ax[1].plot(Dall,(Dall**2+q[2]**2)/(0.30**2+q[2]**2),':',color='C0',lw=0.6)
 ax[1].set_xlabel(r'$D$ (V/nm)'); ax[1].set_ylabel(r'normalized at $D=0.30$ V/nm'); ax[1].set_xlim(0.07,0.41); ax[1].legend(loc='upper left')
 for a_,l in zip(ax,'ab'): a_.text(0.9,0.06,f'({l})',transform=a_.transAxes)
 fig.savefig(os.path.join(out,'fig3_slopes.pdf')); fig.savefig(os.path.join(out,'fig3_slopes.png'),dpi=300); plt.close(fig)
-# fig 3: (beta, eta) map schematic with Q = C_b(beta) eta, C_b ~ 3.6 beta (paper I)
-fig,ax=plt.subplots(figsize=(3.4,2.6))
-b=np.linspace(1.5,6,200); e=np.linspace(0.005,1.0,300); B,E=np.meshgrid(b,e); Qm=3.6*B*E
-cs=ax.contour(B,E,Qm,levels=[0.5,1,2,4.91,10,15],colors='0.6',linewidths=0.5,linestyles='--')
-ax.clabel(cs,fmt=lambda v:f'Q={v:g}',fontsize=5.5)
-ax.plot(2,2/3,'*',color='C2',ms=7,label='conformal')
-bf=3.4; Ds_=np.array([0,0.14,0.20,0.27,0.38]); eta0=0.012; etas=eta0*(Ds_**2+0.15**2)/0.15**2
-ax.plot([bf]*len(Ds_),etas,'o-',color='C3',ms=3,lw=0.8,label=r'Dirac carriers, $D=0\to0.38$ V/nm (schematic)')
-ax.annotate('',xy=(bf,etas[-1]*1.6),xytext=(bf,etas[-1]),arrowprops=dict(arrowstyle='->',color='C3',lw=0.8))
-ax.set_yscale('log'); ax.set_ylim(0.005,1.2); ax.set_xlim(1.5,6)
-ax.set_xlabel(r'$\beta$ (bath slowness, inherited from the flat band)'); ax.set_ylabel(r'$\eta$ (entropy share)'); ax.legend(loc='lower right')
-fig.savefig(os.path.join(out,'fig4_map.pdf')); fig.savefig(os.path.join(out,'fig4_map.png'),dpi=300); plt.close(fig)
 print('figures written')
