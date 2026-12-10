@@ -2,3 +2,5 @@
   D=0.14: best amplitude factor (data/extrapolation) = 1.01; elastic offset = 0.467 kOhm (vs 0.633); rms 17 Ohm
   D=0.10: best amplitude factor (data/extrapolation) = 1.11; elastic offset = 0.356 kOhm (vs 0.633); rms 23 Ohm
 elastic offsets with the law fixed (D=0.14..0.38, 0.10): [0.469 0.61  0.641 0.649 0.641 0.643 0.613 0.388]
+  law from 0.24-0.38 (0.20 left out): amplitude factors at D=0.14, 0.10 = 0.95, 1.02
+  law from 0.20-0.34 (0.38 left out): amplitude factors at D=0.14, 0.10 = 1.07, 1.21

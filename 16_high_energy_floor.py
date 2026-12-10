@@ -20,3 +20,10 @@ for c in [-0.5,0.0,0.5,1.0,2.0]:
     def q(k): 
         ph=np.maximum(np.abs(x)+c,k*np.sqrt(w)); Cb=np.pi/np.trapezoid(w/ph,x); b=1+3*np.trapezoid(ph-np.abs(x)-c,x)/np.pi**2; return Cb/b
     r=minimize_scalar(lambda k:-q(k),bounds=(0.01,40),method='bounded'); print(f"   c'={c:+.1f}: Q_max = {q(r.x):.3f} at k = {r.x:.3f}")
+# floor and exponent for w = tanh(y/2s) (Appendix C): c' = int_0^inf [w coth(y/2) - 1] dy, beta = 2 int_0^inf w/sinh(y) dy
+from scipy.integrate import quad as _quad
+for _s in (0.5, 2.0):
+    _w = lambda y: np.tanh(y / (2 * _s))
+    _cp = _quad(lambda y: _w(y) / np.tanh(y / 2) - 1, 1e-9, 200, limit=400)[0]
+    _be = 2 * _quad(lambda y: _w(y) / np.sinh(y), 1e-9, 200, limit=400)[0]
+    print(f"w = tanh(y/2s), s = {_s}: floor c' = {_cp:+.3f}, beta = {_be:.3f}")

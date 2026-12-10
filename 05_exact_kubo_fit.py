@@ -18,11 +18,11 @@ for kw in ({'level':'single','real':True},{'level':'sym','real':True},{'level':'
             if best is None or b.cost<best.cost: best=b
     q=best.x; J=best.jac; s2=np.sum(best.fun**2)/(len(best.fun)-5)
     err=np.sqrt(np.abs(np.diag(np.linalg.pinv(J.T@J)))*s2)
-    Tm=np.linspace(20,140,121); tmax=Tm[np.argmax(model(q,Tm,0.30,kw))]
+    Tm=np.linspace(20,140,12001); tmax=Tm[np.argmax(model(q,Tm,0.30,kw))]
     Tg=np.linspace(12,32,21); sl=np.array([np.polyfit(Tg,model(q,Tg,D,kw),1)[0]*1e3 for D in Ds]); x2=Ds**2
     cq=np.linalg.lstsq(np.c_[np.ones(7),x2,x2**2],sl,rcond=None)[0]; quart=cq[2]*0.38**4/np.dot(cq,[1,0.38**2,0.38**4])
     print(f"{kw}: rms {rms(best.fun):.1f} Ohm | R_el={q[0]:.3f} c={q[1]:.2f} D0={q[2]:.3f}+-{err[2]:.3f} kappa={q[3]:.2f}+-{err[3]:.2f} Delta={q[4]:.0f}+-{err[4]:.0f} K "
-          f"| T_max={tmax:.0f} K | quartic share of model slope at 0.38: {100*quart:+.1f}%")
+          f"| T_max={tmax:.1f} K | quartic share of model slope at 0.38: {100*quart:+.1f}%")
     for (T,R),D in ((C[0],0.14),(C10,0.10)):
         p=model(q,T,D,kw); dR=lambda y:np.interp(57,T,y)-np.interp(12.5,T,y)
         print(f"     D={D:.2f}: T-dependent part data/model = {dR(R)/dR(p):.2f}; offset data-model = {1e3*np.mean(R-p):+.0f} Ohm")

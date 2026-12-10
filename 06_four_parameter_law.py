@@ -23,3 +23,13 @@ for (T,R),D in list(zip(C,Ds))+[(C10,0.10)]:
     offs.append(np.mean(R-q[1]*(D**2+q[2]**2)*F(T,q[3])))
 print('elastic offsets with the law fixed (D=0.14..0.38, 0.10):',np.round(offs,3))
 np.save('offsets.npy',np.array(offs))
+# robustness: the same extrapolation with either end curve of the five left out
+for name,keep in (('0.24-0.38 (0.20 left out)',range(2,7)),('0.20-0.34 (0.38 left out)',range(1,6))):
+    CK=[C[i] for i in keep]; DK=[Ds[i] for i in keep]
+    rk=lambda q: np.concatenate([q[0]+q[1]*(D**2+q[2]**2)*F(T,q[3])-R for (T,R),D in zip(CK,DK)])
+    qk=least_squares(rk,[0.6,17,0.15,58]).x
+    facs=[]
+    for (T,R),D in ((C[0],0.14),(C10,0.10)):
+        f=F(T,qk[3]); W=qk[1]*(D**2+qk[2]**2)
+        X=np.c_[np.ones_like(f),W*f]; c=np.linalg.lstsq(X,R,rcond=None)[0]; facs.append(c[1])
+    print(f'  law from {name}: amplitude factors at D=0.14, 0.10 = {facs[0]:.2f}, {facs[1]:.2f}')

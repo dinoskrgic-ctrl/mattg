@@ -10,3 +10,5 @@ ceiling vs offset c' (I0 counted from |x|+c'):
    c'=+0.5: Q_max = 4.543 at k = 2.554
    c'=+1.0: Q_max = 6.186 at k = 2.616
    c'=+2.0: Q_max = 9.669 at k = 3.616
+w = tanh(y/2s), s = 0.5: floor c' = +1.571, beta = 3.142
+w = tanh(y/2s), s = 2.0: floor c' = -2.000, beta = 1.142
