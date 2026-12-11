@@ -21,7 +21,7 @@ def gtilde(T,kappa,Delta,level='single',real=True,wc=1500.):
     """Delta * (-Im G_f(k_D, w)) on the grid w = X*T, for each T (array). Gamma_f(0,T) = kappa*T."""
     T=np.atleast_1d(T)[:,None]; w=X[None,:]*T
     G=kappa*np.sqrt(w**2+(np.pi*T)**2)/np.pi
-    Re=-(2*kappa/np.pi**2)*w*np.log(np.sqrt(w**2+(np.pi*T)**2)/wc) if real else 0*w
+    Re=+(2*kappa/np.pi**2)*w*np.log(np.sqrt(w**2+(np.pi*T)**2)/wc) if real else 0*w
     lv=(1,) if level=='single' else (1,-1)
     return sum(Delta*G/((w-s*Delta-Re)**2+G**2) for s in lv)/len(lv)
 def rho(T,Rel,A,kappa,Delta,**kw):

@@ -1,0 +1,24 @@
+== limits ==
+conformal: clean C_b = 7.370  Q_dial = 2.457  (2 pi^3/21 zeta(3) = 2.457)
+conformal: dirty C_b = 7.752 (pi^3/4 = 7.752)  Q_dial = 2.584 (pi^3/12 = 2.584)
+golden gap s0 = 0.9624: clean C_b = 6.238 Q_dial = 2.734 | dirty C_b = 6.761 Q_dial = 2.963
+
+== conformal bath between the limits (Gamma_c/<Gamma_in>) ==
+ratio   0.5: C_b = 7.396  field-differential C_b = 7.359  Q_dial = 2.453
+ratio     1: C_b = 7.433  field-differential C_b = 7.361  Q_dial = 2.454
+ratio     2: C_b = 7.494  field-differential C_b = 7.392  Q_dial = 2.464
+ratio     4: C_b = 7.568  field-differential C_b = 7.462  Q_dial = 2.487
+ratio     6: C_b = 7.610  field-differential C_b = 7.513  Q_dial = 2.504
+ratio    10: C_b = 7.654  field-differential C_b = 7.578  Q_dial = 2.526
+ratio    20: C_b = 7.697  field-differential C_b = 7.649  Q_dial = 2.550
+ratio   100: C_b = 7.739  field-differential C_b = 7.728  Q_dial = 2.576
+
+== dirty-limit ceiling over step mixtures with zero floor ==
+single steps with c' <= 0: max Q_dial = 2.963 at s = 0.962
+zero-floor pairs: max Q_dial = 2.963 at s = 0.366, 0.962 (weight 0.000 on the first)
+
+== device D3: R_el / R_in below 10 K ==
+D = 0.10 V/nm, T =  5 K: R_in =    27 Ohm, R_el/R_in = 22.4-23.9
+D = 0.10 V/nm, T = 10 K: R_in =    54 Ohm, R_el/R_in = 11.2-11.9
+D = 0.38 V/nm, T =  5 K: R_in =   165 Ohm, R_el/R_in =  3.7- 4.0
+D = 0.38 V/nm, T = 10 K: R_in =   329 Ohm, R_el/R_in =  1.9- 2.0

@@ -1,0 +1,385 @@
+\documentclass[prb,twocolumn,superscriptaddress,amsmath,amssymb,floatfix]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newcommand{\kB}{k_{B}}
+
+\begin{document}
+
+\title{Borrowed Planckian dissipation in magic-angle twisted graphene}
+
+\author{Dino \v{S}krgi\'c}
+\email{dinoskrg@buffalo.edu}
+\affiliation{Department of Physics, University at Buffalo, State University of New York, Buffalo, New York 14260, USA}
+\author{Dejan Stojkovic}
+\email{ds77@buffalo.edu}
+\affiliation{Department of Physics, University at Buffalo, State University of New York, Buffalo, New York 14260, USA}
+
+\date{\today}
+
+\begin{abstract}
+Strange metals show a resistivity linear in temperature and a specific heat $C/T$ that grows as $\ln(1/T)$. When electrons scatter off a local critical bath, the electron-bath coupling cancels in the ratio $Q=\alpha\gamma_b/B$ of the transport rate, the band Sommerfeld coefficient and the logarithm, so $Q$ classifies the bath. In every strange metal studied so far, however, the coupling is fixed by the compound, and each material is a single point of this classification. We show that twisted trilayer graphene has a knob on the coupling. Mirror symmetry decouples its light Dirac carriers from the flat bands, and a displacement field $D$ couples them back. The Dirac carriers then borrow the Planckian scattering of the flat band, and for a bath not influenced by the electrons they carry, per unit coupling, exactly twice the entropy of the flat band's own electrons. As $D$ grows, the device climbs the classification diagram with slope $Q/2$, which is $2\pi^3/21\zeta(3)\approx2.46$ for a conformal bath, while a bath damped by the electrons it scatters gives no field-induced logarithm. Published resistance curves at eight fields are consistent with the field changing the scattering rate rather than the number of carriers. Measuring the entropy in steps of $D$ would identify the flat band's bath.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig1_schematic.pdf}
+\caption{The displacement field as a knob on the coupling. (a) A field $D$ breaks the mirror symmetry $M_z$ of the trilayer, so the Dirac carriers at $E_F$ mix with the flat band through $V\propto D$. (b) The two parts of the resistance of device D3 at $\nu=2.1$, normalized. Circles: the inelastic part, the 12-32~K slope ${\rm d}R_{xx}/{\rm d}T$. Squares: the elastic part $R_{\rm el}$. Open symbols were not fitted. (c) The dial ratio $Q_{\rm dial}$ of Eq.~\eqref{eq:Qdial} does not depend on the coupling; a conformal flat band gives $2.46$ (needle), half of the $4.91$ the same bath gives its own electrons.}
+\label{fig:firstpage}
+\end{figure}
+
+Many strange metals share a resistivity that grows linearly with temperature at a rate close to the Planckian value, $\hbar/\tau\sim\kB T$~\cite{Bruin2013,Legros2019,HartnollMackenzie2022}. In hole-doped cuprates and heavy-fermion compounds it comes with an electronic specific heat $C/T$ that rises as $\ln(1/T)$~\cite{Daou2009,Michon2019,Lohneysen2007,Custers2003}. Magic-angle graphene has the same Planckian slope~\cite{Cao2020PRL,Jaoui2022,ZhangLi2026}, although its carriers are added by a gate rather than by dopant atoms. Whether that slope is electronic or comes from phonons is still debated~\cite{Polshyn2019,WuHwangDasSarma2019,Shilov2026}, and although a marginal Fermi liquid with a logarithmic heat capacity has been proposed for the bilayer~\cite{GonzalezStauber2020}, no logarithm in its $C/T$ has been isolated yet.
+
+Most theories explain both laws by electrons scattering off a critical bath~\cite{Varma1989,SachdevYe1993,Kitaev2015,SongJianBalents2017,Chowdhury2018,ChowdhuryRMP2022,FaulknerLiuMcGreevyVegh2011,Esterlis2021,PatelGuoEsterlisSachdev2023,PatelLuntsSachdev2024,SachdevReview2025}, and each one fits an electron-bath coupling to the data~\cite{Varma2020,Michon2023,Li2024}. Fermi liquids met the same problem and solved it with ratios in which the interaction drops out, the Wilson ratio~\cite{Wilson1975} and the Kadowaki-Woods ratio~\cite{KadowakiWoods1986,Jacko2009}. For strange metals the corresponding ratio is~\cite{SkrgicStojkovic2026}
+\begin{equation}
+Q\equiv\frac{\alpha\gamma_b}{B},
+\label{eq:Q}
+\end{equation}
+where $\alpha$ is the dc transport rate in units of $\kB T/\hbar$, $\hbar/\tau_{\rm tr}=\alpha\kB T$, $\gamma_b$ is the Sommerfeld coefficient of the conducting band, and $B$ is the coefficient of $\ln(1/T)$ in $C/T$. When the electrons couple to a local critical bath through random couplings, $\alpha$ and $B$ are both proportional to the dimensionless coupling $\lambda$, so $Q$ depends only on the bath. A bath conformal in time gives $Q=4\pi^3/21\zeta(3)\approx4.91$, the critical boson of the Yukawa-SYK model gives about twice that, and published data place cuprates, Sr$_3$Ru$_2$O$_7$ and Kondo lattices in separate groups on a Kadowaki-Woods-type plot~\cite{SkrgicStojkovic2026}.
+
+In a chemically doped metal, however, the coupling, the band and the share of the entropy carried by the electrons all come with the compound, and doping or pressure changes the bath along with the coupling. Each material is therefore a single point of the classification, and no sample has yet been seen to keep its $Q$ while its coupling changes. That requires a system in which the coupling between conducting carriers and a fixed Planckian sector can be turned by hand.
+
+Alternating-twist trilayer graphene near the magic angle (MATTG) is such a system. At zero displacement field it splits into a mirror-even sector that copies magic-angle bilayer graphene and a mirror-odd sector that is a graphene-like Dirac cone~\cite{Khalaf2019,Carr2020}. Mirror symmetry forbids the two from mixing, and a displacement field $D$, which breaks the mirror, couples them linearly~\cite{Khalaf2019,Lei2021,Christos2022,Phong2021}. In the heavy-fermion description of moir\'e graphene, the flat bands supply localized $f$ electrons and the Dirac cone supplies itinerant carriers~\cite{SongBernevig2022,HuBernevigTsvelik2023,ChouDasSarma2023,LauColeman2025}, so $D$ is a gate-tunable $f$-$c$ hybridization~\cite{RamiresLado2021,Yu2023THF} (Fig.~\ref{fig:firstpage}a). The same gate tunes the superconductivity of MATTG~\cite{Park2021,Hao2021,Kim2022,Zhou2025}, and transport, compressibility and Dirac spectroscopy trace a $D$-dependent phase diagram in heavy-fermion terms~\cite{Zhang2026PRL,Pierce2025,Shen2023}.
+
+The idea is simple. The Dirac carriers are light and carry almost all of the current, but on their own they are not critical. Through the hybridization they spend a fraction $Y\propto D^2+D_0^2$ of their time as flat-band electrons, and during that time they scatter like flat-band electrons. They borrow the flat band's dissipation, in a share set by the gate. Because they reach the bath only through a flat-band electron, the thermal smearing of that electron also enters their entropy, and this fixes the ratio of their transport rate to their entropy.
+
+Our main results are the following. (i)~At second order in the hybridization, the Dirac carriers inherit the flat band's Planckian rate with its exponent and transport prefactor unchanged and with coupling $\lambda_d=Y\lambda_f$. (ii)~When the bath is not influenced by the electrons, the field-induced logarithm in $C/T$ is exactly twice, per unit coupling, the logarithm of the flat band's own electrons, so the field-differential ratio is $Q_{\rm dial}=Q/2$. A conformal bath gives $2\pi^3/21\zeta(3)\approx2.46$, and monotonic bath spectra without a high-energy floor give at most 2.73. (iii)~When the bath is a field damped by the electrons it scatters, the field-induced $C/T$ is not logarithmic, so the shape of the entropy measured in steps of $D$ tells the two main classes of baths apart. (iv)~On the classification diagrams of Ref.~\cite{SkrgicStojkovic2026}, the gate moves a single device vertically, and on the Kadowaki-Woods-type plot its slope is $Q_{\rm dial}$ (Fig.~\ref{fig:kw}). (v)~The resistance of one device at eight fields~\cite{Zhang2026PRL} is consistent with the field acting on the Dirac scattering rate; a change of the Dirac carrier number would have to be large, and one quantum-oscillation frequency decides between the two.
+
+Several ingredients have appeared before. Conduction electrons inherit the self-energy of hybridized $f$ electrons in the periodic Anderson model~\cite{Hewson1993,Georges1996}, and dynamical mean-field studies of the heavy-fermion description of magic-angle graphene find this inheritance~\cite{Rai2024,Calderon2025}. The displacement field acts as a hybridization in MATTG~\cite{Khalaf2019,Christos2022,Yu2023THF}, and $Q$ is the ratio of Ref.~\cite{SkrgicStojkovic2026}. In a competing reading of the same field, $D$ mainly shifts the Dirac cone and moves carriers into the flat bands~\cite{LiangZhaoZhang2026}. Our contributions are the exact relation between the borrowed and the own entropy, the field-differential ratio built on it, the separation of the two classes of baths by the shape of the field-induced entropy, and the analysis showing that the transport data favor a change of rate over a change of carrier number.
+
+\section{Model and borrowed dissipation}\label{sec:model}
+
+We write the low-energy Hamiltonian of MATTG near filling $\nu=2$ as
+\begin{equation}
+\begin{split}
+H&=\sum_{\bm k}\xi_d(\bm k)\,d^\dagger_{\bm k}d_{\bm k}+H_f+\sum_x H_{\rm B}(x)\\
+&\quad+\sum_{x,i,j,a}g_{ija}(x)\,f^\dagger_{xi}f_{xj}\,O_a(x)+H_{\rm hyb}.
+\end{split}
+\label{eq:H}
+\end{equation}
+Here $d_{\bm k}$ annihilates a Dirac electron of the mirror-odd sector and $f_{xi}$ a flat-band electron of flavor $i$ on moir\'e site $x$. $H_f$ contains the flat-band dispersion and interactions. The results below need only one property of it, the local flat-band Green's function $G_f$ at the Dirac momentum. We take the flat-band weight there split into lower and upper Hubbard levels of equal weight at $\pm\Delta$, each broadened by the bath self-energy $\Sigma_f$; this is the form used in every calculation below, and Sec.~\ref{sec:data} tests it against a single level. The flat-band electrons couple to a local critical bath $H_{\rm B}(x)$ through operators $O_a(x)$, with random couplings $g_{ija}(x)$ of zero mean, as the electrons of Ref.~\cite{SkrgicStojkovic2026} do. We take the same two baths: (A) Sachdev-Ye-Kitaev islands, $H_{\rm B}(x)=\sum U_{klmn}(x)\,\psi^\dagger_{xk}\psi^\dagger_{xl}\psi_{xm}\psi_{xn}$, with many more island flavors than flat-band flavors, so that the flat-band electrons leave the islands unchanged; and (B) a critical scalar field of the Yukawa-SYK type, which the flat-band electrons damp~\cite{Esterlis2021,PatelGuoEsterlisSachdev2023,PatelLuntsSachdev2024}. We call a bath of type (A) independent, since its spectrum is set by the bath alone. The bath acts on the flat band only. On their own the Dirac carriers are not Planckian: at $\nu=6$, where the flat bands are full, $R_{xx}$ is flat in temperature at every $D$~\cite{Zhang2026PRL}.
+
+The hybridization is
+\begin{equation}
+H_{\rm hyb}=\int d^2r\,\big[V(\bm r)\,d^\dagger(\bm r)f(\bm r)+{\rm h.c.}\big],
+\label{eq:V}
+\end{equation}
+with $V(\bm r)=v_DD+h(\bm r)$.
+The mirror $M_z$ sends $d\to-d$, $f\to f$ and $D\to-D$, so the coefficient of $d^\dagger f$ must be odd under the mirror. The displacement field supplies a uniform coefficient, $v_DD$~\cite{Khalaf2019,Lei2021,Christos2022}. Other mirror breaking, from unequal twist angles~\cite{Turkel2022} or an asymmetric dielectric environment, supplies a quenched part $h(\bm r)$ with $\langle h\rangle=0$ and $\langle|h|^2\rangle=s^2$. In the continuum model $V$ is a matrix in sublattice and valley space, and we use its projection onto the Dirac states at the Fermi level. Averaging over $h$ gives
+\begin{equation}
+\langle|V|^2\rangle=v_D^2\big(D^2+D_0^2\big),\qquad D_0=s/v_D,
+\label{eq:V2}
+\end{equation}
+since the cross term vanishes. Differences between fields therefore see only $v_DD$, and $h$ sets only the zero-field share. In the heavy-fermion description the field also couples the Dirac cone to the dispersive $c$ electrons~\cite{Yu2023THF}; that coupling reshapes the Dirac dispersion and enters through the carrier factor $\mathcal K$ of Eq.~\eqref{eq:rho}.
+
+Five conditions define the regime: (i)~the flat-band self-energy $\Sigma_f(\omega,T)$ is local, as the random couplings at large flavor number make it~\cite{SkrgicStojkovic2026,Georges1996}; (ii)~the Dirac carriers do not change $\Sigma_f$, which holds to order $\langle|V|^2\rangle N_d/\Gamma_f$, with $N_d$ the Dirac density of states per moir\'e cell (per unit area elsewhere) and $\Gamma_f$ the flat-band width; (iii)~the flat-band weight at the Dirac momentum sits symmetrically at $\pm\Delta$, as expected near $\nu=2$, and $T\ll T^*$, so that $|\Sigma_f|\ll\Delta$; (iv)~the bath is independent; (v)~$h$ varies on scales shorter than the Dirac mean free path. The transport results use (i)-(iii) and (v), the entropy relation and its place on the diagrams use (i)-(iv), and the self-damped case replaces (iv) by bath (B). Condition (v) affects only $D_0$, which cancels in every difference between fields.
+
+Integrating out $f$ gives the Dirac self-energy
+\begin{equation}
+\Sigma_d(\bm r,\omega)=|V(\bm r)|^2\,G_f(\omega,T)\big[1+O(\langle|V|^2\rangle N_d/\Gamma_f)\big],
+\label{eq:sigma}
+\end{equation}
+with $G_f$ the local flat-band Green's function at the Dirac momentum. This is the periodic Anderson model, whose conduction-electron Green's function is exactly $[\omega-\xi-V^2/(\omega-\varepsilon_f-\Sigma_f)]^{-1}$~\cite{Hewson1993,Georges1996}. The corrections come from the change of $G_f$ by the Dirac carriers and from the connected four-point function of the $f$ electrons; each carries an internal Dirac line, and for the numbers of Sec.~\ref{sec:data} they are 2-3\%. Equation~\eqref{eq:sigma} holds for any size of $V$, which matters because the hybridization reaches a sizable fraction of $\Delta$ at the largest fields. The Dirac velocity exceeds the flat-band velocity by two orders of magnitude, so a parallel flat-band channel carries only a fraction $\sim(N_f/N_d)(v_f/v_d)^2(\tau_f/\tau_d)\sim10^{-3}$-$10^{-2}$ of the current.
+
+With symmetric weight, $G_f=\frac12\sum_{s=\pm}[\omega-s\Delta-\Sigma_f(\omega)]^{-1}$, and for $|\omega|,|\Sigma_f|\ll\Delta$ (Appendix~\ref{app:expand})
+\begin{equation}
+\Sigma_d(\omega)=-Y\big[\omega-\Sigma_f(\omega)\big]+O(\Delta^{-4}),\qquad Y=\frac{\langle|V|^2\rangle}{\Delta^2}.
+\label{eq:lowE}
+\end{equation}
+The Dirac carriers inherit the flat band's self-energy with weight $Y$, together with a static mass renormalization. The two Hubbard bands push the Dirac level in opposite directions, so the level does not shift and the Dirac carrier number does not change. A single level, or weight placed asymmetrically as $\nu$ moves away from 2, would shift it and add a $D^4$ term.
+
+For a momentum-independent self-energy the current vertex is not renormalized, and the Kubo bubble gives (Appendix~\ref{app:kubo})
+\begin{equation}
+\rho(T,D)=\mathcal K\left[\int d\omega\left(-\frac{\partial n_F}{\partial\omega}\right)\frac{1}{\Gamma(\omega,T)}\right]^{-1},
+\label{eq:rho}
+\end{equation}
+with $\Gamma=\Gamma_c+\langle|V|^2\rangle\,g(\omega,T)$, $g=-{\rm Im}\,G_f$, $\Gamma_c$ the elastic rate of the Dirac carriers, and $\mathcal K$ a constant set by the Dirac density and velocity. When $g$ varies little over $|\omega|\lesssim\kB T$,
+\begin{equation}
+R(T,D)=R_{\rm el}+W(D)\,F(T),\qquad W\propto D^2+D_0^2,
+\label{eq:factor}
+\end{equation}
+with one profile $F\propto g(0,T)$ at all fields and an elastic part $R_{\rm el}\propto\Gamma_c$. For a Planckian flat-band width $\Gamma_f=\kappa\kB T$ at $\omega=0$,
+\begin{equation}
+F(T)=\frac{x}{1+x^2},\qquad x=\frac{T}{T^*},\qquad \kB T^*=\frac{\Delta}{\kappa},
+\label{eq:F}
+\end{equation}
+for either level structure. The linear rise is the Lorentzian tail of a Hubbard level whose width grows as $T$; the tail at the Fermi level stops growing once the width reaches $\Delta$, so the resistance peaks near $T^*$ and then falls as $T^*/T$. The field sets the height of the profile, and the flat band alone sets its position.
+
+The real part of Eq.~\eqref{eq:lowE} makes the Dirac carriers heavier. A Planckian width comes with a marginal real part, $\partial_\omega{\rm Re}\,\Sigma_f=-\lambda_f\ln(\omega_c/\max(|\omega|,\kB T))$, by the Kramers-Kronig relations, so that for $T\ll T^*$
+\begin{equation}
+\frac{m^*}{m}=1+Y\big[1+\lambda_f\ln(\omega_c/\kB T)\big],\qquad Y\propto D^2+D_0^2 .
+\label{eq:mass}
+\end{equation}
+The mass gets a static part and a logarithm inherited from the flat band, both scaled by the same $D^2+D_0^2$ as the resistance. That logarithm has a partner in the entropy, which we compute next.
+
+\section{The entropy of borrowed dissipation}\label{sec:entropy}
+
+The flat band's own electrons~\cite{SkrgicStojkovic2026} feel the bath through an Eliashberg function $\alpha^2F(\Omega,T)=\frac{\lambda}{2}w(\Omega/\kB T)$, with $w\to1$ above $\kB T$, and scatter at the rate $-{\rm Im}\,\Sigma=\frac{\pi}{2}\lambda\kB T\,\phi(\varepsilon/\kB T)$, where
+\begin{equation}
+\phi(x)=\int_0^\infty\! dy\,w(y)\Big[\coth\frac y2-\frac12\tanh\frac{y+x}{2}-\frac12\tanh\frac{y-x}{2}\Big]
+\label{eq:phi}
+\end{equation}
+and $\phi\to|x|$ at large $|x|$. Three numbers summarize the bath. The exponent $\beta=\phi(0)=2\int_0^\infty dy\,w/\sinh y$ grows as the bath relaxes more slowly. The Kubo average of the rate gives $\alpha=C_b\lambda$, with $C_b=\pi/\langle1/\phi\rangle$ and the average taken with $-\partial n_F/\partial x=1/4\cosh^2(x/2)$. The logarithm in $C/T$ is $B=b\,\gamma_b\lambda$, with
+\begin{equation}
+b=1+\frac{3I_w}{\pi^2},\qquad I_w=\int_0^\infty dy\,y\,[1-w(y)],
+\label{eq:bown}
+\end{equation}
+which counts the electrons' mass logarithm plus the entropy of the bath's thermal response. Then $Q=C_b/b=C_b\,\eta$, where $\eta=\gamma_b\lambda/B$ is the share of the logarithm that comes from the mass of the conducting electrons. A conformal bath, $w=\tanh(y/2)$, has $\beta=2$, $b=3/2$ and $Q=4\pi^3/21\zeta(3)\approx4.91$.
+
+By Eq.~\eqref{eq:lowE}, ${\rm Im}\,\Sigma_d=Y\,{\rm Im}\,\Sigma_f$, so the Dirac carriers see the flat band's spectral shape at every field. They have the flat band's $\beta$ and $C_b$, coupling $\lambda_d=Y\lambda_f$, and transport rate $\alpha_d=C_b\lambda_d$. Their share of the entropy is isolated by the dial ratio
+\begin{equation}
+Q_{\rm dial}\equiv\gamma_{b,d}\,\frac{\partial\alpha_d/\partial(D^2)}{\partial B/\partial(D^2)} ,
+\label{eq:Qdial}
+\end{equation}
+where $\gamma_{b,d}=\frac{\pi^2}{3}\kB^2N_d$ is the Dirac Sommerfeld coefficient and $B$ is the coefficient of $\ln(1/T)$ in the total $C/T$, both taken at fixed filling, in steps of $D$, and in the same window $T_c<T\ll T^*$. Differences between fields remove phonons, the Dirac carriers' own scattering, the flat band's own entropy, every other field-independent background, and the coupling. In the numerator the Dirac velocity and Fermi energy cancel, $\gamma_{b,d}\alpha_d=(\pi ge^2\kB/6\hbar)\,n_d\,\partial\rho/\partial T$ with $g$ the Dirac degeneracy, so the only band input is the Dirac density $n_d$, which one quantum-oscillation frequency gives (Appendix~\ref{app:kubo}).
+
+The denominator is exact at order $\langle|V|^2\rangle$, because the field-induced free energy is a single Dirac line closed by the full flat-band propagator (Appendix~\ref{app:bound}),
+\begin{equation}
+\begin{split}
+\Delta\Omega=-N_d\langle|V|^2\rangle\!\int\! d\varepsilon\,A_f(\varepsilon,T)\Big[&\ln\frac{\Lambda}{2\pi\kB T}\\
+&-{\rm Re}\,\psi\Big(\frac12+\frac{i\varepsilon}{2\pi\kB T}\Big)\Big],
+\end{split}
+\label{eq:Omega}
+\end{equation}
+with $A_f=-{\rm Im}\,G_f/\pi$ at the Dirac momentum and $\Lambda$ the Dirac bandwidth. For symmetric weight $A_f=|{\rm Im}\,\Sigma_f|/\pi\Delta^2$ at low energy, which is proportional to the same $\phi$ that sets the flat band's own rate. The $|x|$ part of $\phi$ gives back the logarithm of the Dirac mass in Eq.~\eqref{eq:mass}, and the thermal excess $\phi-|x|$ adds a second logarithm, carried by the flat band's response to heating. Together, $\partial B/\partial(D^2)=b_{\rm dial}\,\gamma_{b,d}\,\partial\lambda_d/\partial(D^2)$ with
+\begin{equation}
+b_{\rm dial}=1+\frac{3I_0}{\pi^2},\qquad I_0=\int_{-\infty}^{\infty}dx\,\big[\phi(x)-|x|-c'\big],
+\label{eq:bdial}
+\end{equation}
+where $c'=\lim_{x\to\infty}(\phi-x)$ is a temperature-linear floor in the flat-band rate far from the Fermi level. The floor adds no logarithm and vanishes for the conformal bath. Hence
+\begin{equation}
+Q_{\rm dial}=\frac{C_b}{b_{\rm dial}} ,
+\label{eq:Qdial2}
+\end{equation}
+independent of $\lambda_f$, $Y$, $\Delta$ and $v_D$. A full numerical evaluation of Eq.~\eqref{eq:Omega} agrees with Eq.~\eqref{eq:bdial} to 0.1\%, for any cutoff and temperature window.
+
+The two logarithms are tied exactly. The slope of $\phi$ is the bath spectrum smoothed by the Fermi window, and an integration by parts (Appendix~\ref{app:bound}) splits $I_0$ into the Fermi function's own thermal excess, $\pi^2/3$, and twice the bath's, $2I_w$. Hence
+\begin{equation}
+b_{\rm dial}=2\,b,\qquad Q_{\rm dial}=\frac{Q}{2},
+\label{eq:two}
+\end{equation}
+for every independent bath with a convergent $I_w$, with no assumption on the shape of the spectrum or on the floor. Per unit coupling, borrowed dissipation keeps the exponent and the transport prefactor of the bath's own electrons and carries exactly twice their entropy. The Dirac carriers reach the bath only through a flat-band electron, and the thermal smearing of that electron enters their entropy in full. In absolute terms the borrowed entropy is still small, of order $N_d/N_f$ of the flat band's.
+
+For a flat band scattered by a marginal local bath with spectrum $\chi''\propto\tanh(\omega/2\kB T)$~\cite{Varma1989,PatelMcGreevyArovasSachdev2018}, $\phi=x\coth(x/2)$ exactly. Such a spectrum appears, above the spin-glass scale, in random Heisenberg magnets near Sachdev-Ye-Kitaev criticality~\cite{Hosseinabadi2026}. Its thermal excess integrates to $I_0=2\pi^2/3$, so $b_{\rm dial}=3$, twice the $3/2$ of its own electrons, and with $C_b=2\pi^3/7\zeta(3)$
+\begin{equation}
+Q_{\rm dial}^{\rm conf}=\frac{2\pi^3}{21\zeta(3)}\approx2.46 .
+\label{eq:Qconf}
+\end{equation}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig5_bound.pdf}
+\caption{Dial ratio $Q_{\rm dial}$ against $b_{\rm dial}$, Eqs.~\eqref{eq:bdial} and \eqref{eq:Qdial2}. Dots: 1500 random monotonic bath spectra with no high-energy floor, built as mixtures of thermal gaps; they fill a narrow band that begins at the diamond. Diamond: their maximum, $Q_{\rm dial}=2.73$ at $b_{\rm dial}=2.28$, a single gap at $2\ln[(1+\sqrt5)/2]\,\kB T$. Star: the conformal flat band, $\phi=x\coth(x/2)$. Thin line: the relaxed envelope obtained by keeping only $\phi\ge|x|$, reached by $\phi^*=\max(|x|,k/2\cosh\frac{x}{2})$, which no monotonic spectrum produces; its maximum is 3.23 at $b_{\rm dial}=1.54$. Dashed: the conformal value $4.91$ in the bath's own channel. By Eq.~\eqref{eq:two} every point has exactly twice its $Q_{\rm dial}$ in the own channel.}
+\label{fig:bound}
+\end{figure}
+
+Other flat bands give other values, bounded by two properties of $\phi$. For any bath spectrum that grows monotonically with frequency, $\phi$ is convex and lies above its asymptotes, $\phi\ge|x|+c'$, with $c'=\int_0^\infty dy\,[w(y)\coth(y/2)-1]$; a bath faster than the conformal one has $c'<0$ and a slower one $c'>0$. Every non-decreasing spectrum is a superposition of steps with non-negative weights, and $\phi$ is linear in those weights, so the largest $Q_{\rm dial}$ over realizable flat bands is the largest over step mixtures (Appendix~\ref{app:bound}). For zero floor a numerical search returns a single step, the gap at $s_0=2\ln[(1+\sqrt5)/2]\approx0.96$ whose floor vanishes, with
+\begin{equation}
+Q_{\rm dial}\le2.73 ,
+\label{eq:ceiling}
+\end{equation}
+$b_{\rm dial}=2.28$ and $C_b=6.24$ (Fig.~\ref{fig:bound}). The conformal flat band reaches 90\% of this ceiling. A negative floor lowers the ceiling, so it holds for every faster bath. A positive floor raises it, to 4.5 for $c'=0.5$ and 6.2 for $c'=1$, because it relaxes current at high energy without adding a logarithm. Field-induced entropy that does not relax the Dirac current, for example from a field-dependent Dirac pocket, only adds to the denominator of Eq.~\eqref{eq:Qdial}. A measured $Q_{\rm dial}$ above 2.73 would therefore point to a bath slower than conformal with a positive floor, to entropy removed elsewhere by the field, as self-doping out of a Pomeranchuk-enhanced flat band could, or to field-induced scattering that is not hybridization. Through Eq.~\eqref{eq:two} the ceiling carries over to the own channel: monotonic spectra with $c'\le0$ give $Q\le5.47$, reached by the same gap, which bounds the class of which the conformal value 4.91 of Ref.~\cite{SkrgicStojkovic2026} is one point. Elastic scattering moves these values slightly, as for the bath's own electrons~\cite{SkrgicStojkovic2026}. When the elastic rate dominates, $R_{\rm el}\gg R_{\rm in}$, the slope gives $C_b=\pi\langle\phi\rangle$ instead of $\pi/\langle1/\phi\rangle$, which is $\pi^3/4$ for the conformal bath, so $Q_{\rm dial}=\pi^3/12\approx2.58$ and the ceiling rises to 2.96, reached by the same gap (Appendix~\ref{app:bound}). Device D3 lies between the two limits, with $R_{\rm el}/R_{\rm in}\approx2$-24 at 5-10~K, and its field-differential slope gives $Q_{\rm dial}=2.46$-2.55 for a conformal flat band; the measured offset fixes where it falls.
+
+The relation fails for bath (B), a field damped by the electrons it scatters. That field acquires a thermal mass $m\propto T$, and its spectrum approaches the plateau only as $1-w\approx2m/\pi\Omega$, so $I_w$ grows as the bandwidth over $T$. For the field's own electrons the field's free energy cancels this growth, and $b=1+\delta$ with $\delta=0.007$-$0.074$~\cite{SkrgicStojkovic2026}. The borrowing carriers have no such partner: the thermal mass lowers the flat-band rate at every energy in the band, and Eq.~\eqref{eq:Omega} picks this up in full. On the large-$M$ saddle of the two-dimensional field, the field-induced $C/T$ rises as a power of $1/T$ over $\kB T/E_L=10^{-5}$-$10^{-2}$, and its size and even its sign depend on how far the flat band extends (Appendix~\ref{app:bound}). There is then no $b_{\rm dial}$, while the transport side is unchanged, since $C_b$ involves only $|\varepsilon|\sim\kB T$. A straight logarithm in $\partial(C/T)/\partial D^2$ marks an independent bath, and a curved one marks a self-damped field.
+
+Beyond second order in $V$, the free energy contains powers of $\langle|V|^2\rangle G_f$ weighted by derivatives of the Dirac density of states. Because symmetric weight leaves the Dirac level in place, these terms add to $C/T$ only pieces that vanish as $T\to0$. We evaluated them exactly in $V$ at fixed $\Sigma_f$, for a Dirac cone with Fermi energy 20~meV, $\Delta=19$~meV and a conformal flat band. At $Y=0.3$ the leading term changes the local logarithm by $-0.2$, $-0.9$ and $-4\%$ at 0.6, 1.2 and 2-5~K, in proportion to $Y$, and by $+27\%$ at 9~K, so at the largest fields $\partial B/\partial D^2$ is best taken below about 5~K. The transport rate is exactly linear in $\langle|V|^2\rangle$ at fixed $\Sigma_f$, by Eq.~\eqref{eq:sigma}.
+
+\section{Twisted graphene on the classification diagrams}\label{sec:diagrams}
+
+\begin{figure}[t]
+\includegraphics[width=0.95\columnwidth]{fig4_map.pdf}
+\caption{The $(\beta,\eta)$ map of Ref.~\cite{SkrgicStojkovic2026} with contours of $Q\simeq3.6\,\beta\eta$ (dashed) and the conformal point (star). The Dirac carriers inherit the flat band's $\beta$, and their share of the total logarithm, $\eta_d=\gamma_{b,d}\lambda_d/B$, grows as $D^2+D_0^2$, so $D$ moves them vertically. The flat band's $\beta$ is not known and is drawn at the conformal value, $\beta=2$. Band: device D3, $\eta_d=Q_d/C_b$ with $Q_d$ from the estimate of Fig.~\ref{fig:kw}, for $N_f/N_d=30$-300; line: $N_f/N_d=100$, from $D=0$ to 0.38~V/nm. Only the vertical motion with $D$ is a prediction.}
+\label{fig:map}
+\end{figure}
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{fig_kw_dial.pdf}
+\caption{Twisted trilayer graphene on the Kadowaki-Woods-type plot of Ref.~\cite{SkrgicStojkovic2026}. Horizontal: the coefficient $B$ of $\ln(1/T)$ in $C/T$; vertical: $\alpha\gamma_b$ of the conducting carriers; both per unit volume, so $Q$ is constant on the diagonals. Green dashed: the conformal value 4.91; blue band: the Yukawa-SYK boson; grey dashed: $Q=1$-$0.001$. Circles: hole-doped cuprates; diamond: Sr$_3$Ru$_2$O$_7$; squares: Kondo lattices; triangle: the ferromagnetic CeRh$_6$Ge$_4$ (values as in Ref.~\cite{SkrgicStojkovic2026}). Blue band: MATTG device D3 at $\nu=2.1$ from $D=0$ (bottom) to 0.38~V/nm (top), with $y$ from the 12-32~K slopes $a(1+D^2/D_0^2)$ and the Dirac density of device D1, and $x$ the flat band's own logarithm estimated with $\lambda_f\approx1$ and $N_f/N_d=30$-300 (line: 100). Only the slope of the climb, Eq.~\eqref{eq:kwslope}, is a prediction. The 2D values are converted with a thickness of 1~nm, which moves the column along the diagonals only. The column is an estimate: $B$ has not been measured, and the slopes are taken above the window of Eq.~\eqref{eq:Qdial}.}
+\label{fig:kw}
+\end{figure}
+
+The conducting carriers of MATTG are the Dirac carriers, so $\alpha$ and $\gamma_b$ in Eq.~\eqref{eq:Q} are theirs. The logarithm in the total $C/T$ comes almost entirely from the flat band, $N_f\gg N_d$, and does not depend on $D$ at leading order. The Dirac carriers therefore sit at
+\begin{equation}
+Q_d=\frac{\alpha_d\gamma_{b,d}}{B}=C_b(\beta_f)\,\eta_d,\qquad \eta_d=\frac{\gamma_{b,d}\,Y\lambda_f}{B}\propto D^2+D_0^2 .
+\label{eq:eta}
+\end{equation}
+On the $(\beta,\eta)$ map they keep the flat band's $\beta$ and rise as $D$ grows (Fig.~\ref{fig:map}). With $B=b\gamma_{b,f}\lambda_f$ from the flat band, $\eta_d=Y(\gamma_{b,d}/\gamma_{b,f})/b$, and with $\gamma_{b,d}/\gamma_{b,f}\sim N_d/N_f\sim10^{-2}$ and $Y\lesssim0.3$ they start far below the conformal point, at $\eta_d\sim10^{-4}$-$10^{-3}$. Between $D=0$ and 0.38~V/nm the field raises $\eta_d$ seven- to tenfold. A cuprate or a heavy-fermion compound moves on this map only when doping or pressure changes its bath as well.
+
+The Kadowaki-Woods-type plot (Fig.~\ref{fig:kw}) shows the same motion in the form of the Fermi-liquid original. There, many materials fall on one line because $A$ and $\gamma^2$ grow together with the interaction~\cite{KadowakiWoods1986,Jacko2009}. Here a single device traces its own line. As $D$ grows, the vertical coordinate $\alpha_d\gamma_{b,d}$ grows as $D^2+D_0^2$, while the horizontal coordinate $B$ grows only by $\gamma_{b,d}\,\partial\alpha_d/Q_{\rm dial}$. The device climbs almost vertically through the diagonals, and in linear coordinates its slope is
+\begin{equation}
+\frac{{\rm d}(\alpha_d\gamma_{b,d})}{{\rm d}B}=Q_{\rm dial}=\frac{Q}{2},
+\label{eq:kwslope}
+\end{equation}
+the coupling-free number of the bath. This slope is the prediction. Where the column sits is an estimate: its height uses the measured 12-32~K slopes, which lie above the window $T\ll T^*$, and its horizontal place uses the flat band's own $B$, which has not been measured and which we estimate from $N_f/N_d\approx30$-300. Figures~\ref{fig:map} and \ref{fig:kw} therefore draw device D3 as a band. With these estimates it rises from $Q_d\approx0.001$ at $D=0$ to $Q_d\approx0.01$ at 0.38~V/nm while $B$ grows by 0.4\%. A self-damped flat band would give no straight column, because its field-induced $C/T$ has no logarithm.
+
+\section{Transport in device D3}\label{sec:data}
+
+Zhang et al.~\cite{Zhang2026PRL} report eight $R_{xx}(T)$ curves of one device, D3 ($\theta=1.27^\circ$), at filling $\nu=2.1$ for $D=0.10$-$0.38$~V/nm, in Supplemental Fig.~S15b. Each curve rises from 12~K, bends over and peaks broadly near 57~K, which the authors attribute to Kondo coherence. The 12-32~K slope grows about sixfold from 0.10 to 0.38~V/nm, while the peak stays between 58 and 61~K from 0.20~V/nm up. Borrowed dissipation predicts exactly this: one temperature profile at every field, Eqs.~\eqref{eq:factor} and \eqref{eq:F}, with an amplitude that grows as $D^2+D_0^2$, and a field that changes how fast the Dirac carriers relax but not how many there are.
+
+We digitized the curves (Appendix~\ref{app:data}). There is no curve at $D=0$. All fits use 12-78~K, the $D=0.10$~V/nm curve was kept out of the profile and slope-law fits as a test, and only ratios and differences of resistances enter, so the unknown geometric factor drops out. D3 lies below the magic angle of the trilayer, about $1.5^\circ$~\cite{Khalaf2019}, so its flat bands are wider; the analysis needs only a Planckian width and a Hubbard splitting at $\nu=2.1$, which the fitted $\kappa$ and $\Delta$ test. Scripts and extracted points are available at~\cite{SkrgicMATTGcode}.
+
+\begin{figure*}[t]
+\includegraphics[width=0.95\textwidth]{fig2_collapse.pdf}
+\caption{(a) $R_{xx}(T)$ of MATTG device D3 at $\nu=2.1$, digitized from Supplemental Fig.~S15b of Ref.~\cite{Zhang2026PRL}. Solid lines: Eq.~\eqref{eq:factor} with the profile \eqref{eq:F} fitted to the five curves at $D\geq0.20$~V/nm with four shared parameters ($R_{\rm el}$, $W_2$, $D_0$, $T^*$), $W=W_2(D^2+D_0^2)$. Dashed: the same law extrapolated to $D=0.14$ and 0.10~V/nm (open symbols), with only the elastic offset adjusted. (b) $[R_{xx}-R_{\rm el}(D)]/W(D)$ against $T/T^*$, with $W(D)$ from the law, not fitted per curve; black, $x/(1+x^2)$. The two lowest-field curves follow the profile up to $T^*$ and rise above it, as a small field-independent background would make them (Appendix~\ref{app:data}).}
+\label{fig:collapse}
+\end{figure*}
+
+The curves share one temperature profile. The temperature-dependent parts, $R(T_i,D_j)-R(12\,{\rm K},D_j)$, form a matrix that is rank one to 99.9\% over 14-78~K, through the maximum. The profile of Eq.~\eqref{eq:F}, with one shared $T^*=57.8$~K, fits the seven curves at $D\geq0.14$~V/nm nearly as well as a free shared polynomial (Fig.~\ref{fig:collapse}). Other peaked profiles fit about as well (Table~\ref{tab:shapes}), so the data establish the factorization of Eq.~\eqref{eq:factor} rather than the Lorentzian form. The maximum stays within 3~K while the amplitude grows 2.4-2.7-fold from 0.20 to 0.38~V/nm, so $\Delta/\kappa$ changes by at most about 5\%. The field leaves the flat band unchanged at the scale of its Hubbard splitting, 20~meV or more, even though the superconducting and correlated states of MATTG, set by scales near 0.1~meV, depend strongly on $D$~\cite{Park2021,Hao2021,Kim2022,Zhou2025}. By mirror symmetry the field reaches the mirror-even flat band only at order $D^2$.
+
+The amplitude follows $D^2$. The slope ${\rm d}R/{\rm d}T$ over 12-32~K, which needs no profile, follows $a(1+D^2/D_0^2)$ with $a=3.4\pm0.3$~$\Omega$/K and $D_0=0.129\pm0.007$~V/nm (Fig.~\ref{fig:slopes}a). A free exponent in $a+cD^p$ gives $p=1.85\pm0.18$, a quartic term contributes $-6\pm10\%$ at 0.38~V/nm, and a linear law fits much worse. Fixed by the seven fitted curves, the quadratic law predicts 5.47~$\Omega$/K at $D=0.10$~V/nm, and the held-out curve gives $5.48\pm0.6$~$\Omega$/K. Mirror symmetry makes every smooth observable start as $a+cD^2$; the data add that this law holds over a 4.5-fold change of slope, from 0.14 to 0.38~V/nm, with no measurable quartic term.
+
+\begin{figure*}[t]
+\includegraphics[width=0.95\textwidth]{fig3_slopes.pdf}
+\caption{(a) Slope ${\rm d}R_{xx}/{\rm d}T$ over 12-32~K versus $D$. Filled circles were fitted; the open square at $D=0.10$~V/nm was not. Error bars combine the fit scatter and the spread over fit windows. Solid: $a(1+D^2/D_0^2)$. Dashed: the best linear law. (b) Elastic offset $R_{\rm el}$ (squares) and inelastic amplitude $W$ (circles), both left free for each curve with the profile of Eq.~\eqref{eq:F} at a shared $T^*=57.8$~K, normalized at $D=0.30$~V/nm. Dotted: $D^2+D_0^2$ with $D_0=0.15$~V/nm, not fitted.}
+\label{fig:slopes}
+\end{figure*}
+
+The data favor a change of rate over a change of carrier number. A change in the Dirac density would rescale the whole resistance, $R=\mathcal K(\Gamma_c+\Gamma_{\rm in})$, through $\mathcal K\propto1/E_F$, elastic part included. Instead, with amplitude and offset free for each curve, the elastic offset stays within 5\% from 0.20 to 0.30~V/nm while the inelastic amplitude grows 2.6-fold from 0.20 to 0.38~V/nm (Fig.~\ref{fig:slopes}b). If the rate is borrowed, it does not depend on $n_d$, and the bound on the quartic term then limits any change of $\mathcal K$ to 10-20\% over the whole set. For short-range scatterers the offset does not depend on $n_d$, and a $\mathcal K$ growing as $1+D^2/D_0^2$ would also reproduce the slope law; it needs $1/E_F$ to rise fivefold, a 25-fold drop of the Dirac density at fixed $\nu$ (Appendix~\ref{app:data}). This also bounds self-doping, the reading in which $D$ shifts the Dirac cone and moves carriers into the flat band~\cite{LiangZhaoZhang2026}: a Dirac pocket that empties at a field $D_c$ needs $D_c\gtrsim1.2$~V/nm. A Kondo coupling, phonons, a van Hove crossing and a parallel channel fit worse (Appendix~\ref{app:data}). The Dirac oscillation frequency at $\nu=2.1$ would fix the carrier number directly.
+
+The exact thermal average, Eq.~\eqref{eq:rho}, fitted to the five curves at $D\geq0.20$~V/nm, favors the particle-hole-symmetric weight expected near $\nu=2$ over a single level, gives a flat-band width $\kappa\gtrsim3$ and a Hubbard splitting $\Delta\approx19$~meV, which is a lower bound, and, combined with the treatments of a small field-independent background, $D_0=0.15\pm0.03$~V/nm (Appendix~\ref{app:data}).
+
+The coupling can be sized from the Dirac pocket. That of D3 has not been reported, so we use that of device D1 at $\nu=3$~\cite{Zhang2026PRL}, $F\approx1.1$~T and $m\approx0.005$-$0.007\,m_0$. With $R\approx\rho$, the inelastic Dirac rate at $D=0.38$~V/nm and $T=T^*$ is $\hbar\Gamma_d\approx2$-3~meV. Since $g(T^*)=1/2\Delta$, the weight is $Y=2\hbar\Gamma_d/\Delta$, which gives $Y(0.38\,{\rm V/nm})\approx0.3$ and $Y(0)\approx0.04$ for $\Delta=19$~meV, upper values since $\Delta$ is a lower bound. The rms hybridization is then about 10~meV at 0.38~V/nm, so $v_D\approx25$~meV per V/nm, and $D_0$ corresponds to a local mirror-breaking energy $s\approx4$~meV. With $N_d\approx4.5$~eV$^{-1}$ per moir\'e cell, the feedback parameter of Eq.~\eqref{eq:sigma} is 0.02-0.03.
+
+Across a sixfold change in slope, then, the field changes how fast the Dirac carriers relax, with one temperature profile and a fixed maximum, and the data are consistent with a fixed number of carriers. The curves fix $\Delta$ and $\kappa$ but not the bath: $\beta$, $c'$ and the marginal real part of $\Sigma_f$ are what the entropy measures.
+
+\section{Tests and outlook}\label{sec:tests}
+
+\begin{table*}[t]
+\caption{Measurements that test borrowed dissipation in MATTG and classify its bath. Numbers refer to device D3 at $\nu=2.1$ unless stated.}
+\label{tab:tests}
+\begin{ruledtabular}
+\begin{tabular}{p{0.24\textwidth}p{0.36\textwidth}p{0.34\textwidth}}
+measurement & admixture with an independent bath & outcome that changes the reading\\
+\hline
+$R_{xx}(T)$ at $\pm D$ and at $D=0$, same device & even in $D$, no kink at 0; 12-32~K slope $3.4\pm0.3$~$\Omega$/K at $D=0$ and $22\pm1$~$\Omega$/K at $\pm0.30$~V/nm & minimum shifted to $D_{\rm off}$ (now between $-0.26$ and $+0.04$~V/nm): built-in mirror breaking; kink at 0: no hybridization\\
+difference of two curves at 80-230~K & $x/(1+x^2)$ with the same $T^*$, free of any field-independent background & a different shape: the profile is not a flat-band property\\
+Dirac oscillation frequency at $\nu=2.1$ versus $D$ & changes by at most about 10\% up to 0.38~V/nm; fixes $n_d$, the only band input of $Q_{\rm dial}$ & $1/E_F$ growing as $1+D^2/D_0^2$: self-doping\\
+Dirac cyclotron mass versus $D$ and $T$ & static part grows by $1+Y\approx1.2$-1.3; logarithm with coefficient $\propto D^2+D_0^2$, Eq.~\eqref{eq:mass} & no logarithm: quasi-elastic flat-band width\\
+flat-band entropy at fixed $\nu$, from ${\rm d}\mu/{\rm d}T$ or $C/T$ in steps of $D$, $T\lesssim10$~K & field-independent to order $N_d/N_f$; field-induced part a straight logarithm in $T$ with $Q_{\rm dial}\le2.73$-2.96 for $c'\le0$, clean to dirty (conformal 2.46-2.58); a straight column of slope $Q_{\rm dial}$ on Fig.~\ref{fig:kw} & non-logarithmic: self-damped field; $Q_{\rm dial}>2.73$: slow bath with $c'>0$, self-doping or non-hybridization scattering\\
+bilayer at $\theta_{\rm TTG}/\sqrt2$ and the same flat-band filling & own-channel $Q=2Q_{\rm dial}$ for the same bath, if the bilayer's flat-band electrons conduct as a band scattered by that bath & $Q\neq2Q_{\rm dial}$: the bath is self-damped, or the trilayer's Dirac cone screens the flat band\\
+$D_0$ across devices & tracks the measured twist mismatch & $D_0$ device-independent: intrinsic mirror breaking\\
+filling away from $\nu=2$ & quartic term grows with $|\nu-2|$; maximum moves down as flat-band weight nears $E_F$ & no change: weight is not split into Hubbard bands\\
+\end{tabular}
+\end{ruledtabular}
+\end{table*}
+
+Table~\ref{tab:tests} lists the measurements that would test borrowed dissipation and place the bath. The first four use devices and gates that already exist. The slopes ${\rm d}R/{\rm d}T$ at $\pm D$ test the mirror structure of Eq.~\eqref{eq:V} directly, and the superconducting map of Supplemental Fig.~S15a of Ref.~\cite{Zhang2026PRL} already spans both signs of $D$. The Dirac oscillation frequency separates admixture from self-doping and supplies the one band number that the numerator of $Q_{\rm dial}$ needs. The cyclotron mass tests the logarithm of Eq.~\eqref{eq:mass}, the partner of the borrowed rate. In device D1 at $\nu=3$ it already rises from 0.005 to 0.008\,$m_0$ between $D=0$ and 0.2~V/nm while the pocket shrinks; a shrinking cone of fixed velocity would lower the mass, so the velocity is renormalized in the direction of Eq.~\eqref{eq:mass}.
+
+The entropy places the bath. It has been obtained in moir\'e graphene from ${\rm d}\mu/{\rm d}T$ as a function of filling and in-plane field~\cite{Rozen2021,Saito2021}, in the trilayer above 15~K~\cite{Liu2022MATTG}, and from planar tunneling in the bilayer~\cite{ZhangAndrei2026}, but not at fixed filling in steps of $D$. $Q_{\rm dial}$ needs both of its parts between the superconducting transition and about $T^*/5\approx10$~K, below 5~K at the largest fields; the 12-32~K slopes analyzed here are above that window. With $Y\lesssim0.3$ and $\gamma_{b,d}/\gamma_{b,f}\sim10^{-2}$, the field-induced logarithm is of order a percent of the flat band's own. Measuring it means differencing in $D$ at fixed $\nu$, integrating $(\partial S/\partial n)_T$ from a reference filling, and separating the field-induced logarithm from any change of the flat band at order $D^2$. The filling provides that separation. The borrowed logarithm and the borrowed slope move together, in the fixed ratio $Q_{\rm dial}$, while the Dirac pocket changes with $\nu$; plotted across fillings near $\nu=2$, $\partial B/\partial D^2$ against $\gamma_{b,d}\,\partial\alpha_d/\partial D^2$ has slope $1/Q_{\rm dial}$ and an intercept that is the flat band's own response, provided that response varies slowly with $\nu$. A straight logarithm gives $b_{\rm dial}$ and, with the numerator, $Q_{\rm dial}$; a curved one identifies a self-damped field without any value of $Q$.
+
+A matched bilayer tests the relation between the two channels. The mirror-even sector of a trilayer at angle $\theta$ is a bilayer at $\theta/\sqrt2$ with interlayer coupling scaled by $\sqrt2$, so device D3 corresponds to a $0.90^\circ$ bilayer. For an independent bath, the bilayer's own electrons should give exactly twice the trilayer's $Q_{\rm dial}$. Near $\nu=\pm2$ the bilayer's entropy is dominated by a local-moment contribution~\cite{Rozen2021,Saito2021}, so its own logarithm has yet to be separated.
+
+Light and heavy carriers coexist in many correlated metals. Heavy-fermion phenomenology describes them as two fluids mixed by temperature~\cite{NakatsujiPinesFisk2004,Yang2016}; in MATTG both are seen in transport and thermodynamics~\cite{Pierce2025,Merino2025,Calugaru2024}, and a gate mixes them. Van der Waals heterostructures routinely lend one material the spin-orbit coupling, magnetism or pairing of its neighbor~\cite{Zutic2019}. Here the neighbor is a strongly correlated flat band, and what it lends is its dissipation.
+
+Every strange metal studied so far sits at one point of the coupling-free classification, because chemistry fixes its coupling. In magic-angle twisted trilayer graphene a displacement field turns on the coupling between light Dirac carriers and the Planckian flat band, and the Dirac carriers inherit the flat band's rate with its exponent and transport prefactor. For an independent bath they carry exactly twice the entropy per unit coupling, so the field-differential ratio is $Q/2$: 2.46 for a conformal flat band, and at most 2.73 for monotonic spectra without a high-energy floor (2.58 and 2.96 when elastic scattering dominates). On the classification diagrams one device climbs with $D$, with slope $Q/2$ on the Kadowaki-Woods-type plot, and a self-damped bath shows up as a field-induced entropy that is not logarithmic. The published resistance of device D3 already shows the field acting on the rate. Measuring the entropy in steps of $D$ would place the flat band's bath without knowing any coupling.
+
+\begin{acknowledgments}
+Both authors are partially supported by NSF, under Grant No.~PHY-2310363. Claude (Anthropic) was used for literature search, numerical analysis (including digitization of measurement plots), code, checks of derivations, and drafting and editing of the text. The authors take full responsibility for the content.
+\end{acknowledgments}
+
+\bibliography{refs_v9}
+
+\appendix
+\section{Low-energy form of the Dirac self-energy}\label{app:expand}
+
+With $G_f=\frac12\sum_{s=\pm}(\omega-s\Delta-\Sigma_f)^{-1}$ and $u\equiv\omega-\Sigma_f(\omega)$,
+\begin{equation*}
+\begin{split}
+G_f&=\frac12\left[\frac{1}{u-\Delta}+\frac{1}{u+\Delta}\right]=\frac{u}{u^2-\Delta^2}\\
+&=-\frac{u}{\Delta^2}\left[1+\frac{u^2}{\Delta^2}+\dots\right].
+\end{split}
+\end{equation*}
+Multiplying by $\langle|V|^2\rangle$ gives Eq.~\eqref{eq:lowE}. The term even in $u$, which would shift the Dirac level, cancels between the two levels. For a single level at $+\Delta$, $G_f=-\Delta^{-1}[1+u/\Delta+\dots]$, and the self-energy acquires a static shift $-\langle|V|^2\rangle/\Delta$, which changes the Dirac carrier number at fixed total filling and feeds a $D^4$ term into $\mathcal K$. On the real axis ${\rm Im}\,\Sigma_d=Y\,{\rm Im}\,\Sigma_f$ and $1-\partial_\omega{\rm Re}\,\Sigma_d=1+Y(1-\partial_\omega{\rm Re}\,\Sigma_f)$, which gives Eq.~\eqref{eq:mass}. The spectral weight at the Dirac momentum is $A_f=-{\rm Im}\,G_f/\pi=|{\rm Im}\,\Sigma_f|/\pi\Delta^2$ to the same order.
+
+\section{Conductivity with a local self-energy}\label{app:kubo}
+
+For a self-energy independent of momentum, the vertex corrections to the current-current correlator vanish for a current vertex odd in $\bm k$, because the dressed vertex involves $\sum_{\bm k}\bm v_{\bm k}G(\bm k)G(\bm k)$ times a $\bm k$-independent kernel, which is zero by symmetry. For the uniform hybridization this holds exactly, since $v_DD$ conserves momentum and $G_f$ is local. The random part $h$ adds a disorder rung, which is momentum-independent for $h$ correlated over less than $1/k_F$ and then drops out in the same way; otherwise it changes only the zero-field share $\propto D_0^2$, which cancels in Eq.~\eqref{eq:Qdial}. With $\hbar$ explicit and rates in energy units, the bubble gives
+\begin{equation*}
+\sigma_{\rm dc}=\pi\hbar e^2\int d\omega\left(-\frac{\partial n_F}{\partial\omega}\right)\frac{1}{\mathcal A}\sum_{\bm k}v_x^2(\bm k)\,A(\bm k,\omega)^2 ,
+\end{equation*}
+with $A=\pi^{-1}\Gamma/[(\omega-\xi-{\rm Re}\Sigma)^2+\Gamma^2]$ and $\mathcal A$ the sample area. Writing $\mathcal A^{-1}\sum_{\bm k}=\int d\xi\,N(\xi)$ and taking $N\overline{v_x^2}$ constant over the width of $A$, $\int d\xi\,A^2=1/(2\pi\Gamma)$ independently of ${\rm Re}\Sigma$, so that
+\begin{equation*}
+\sigma_{\rm dc}=\frac{\hbar e^2}{2}\,N\overline{v_x^2}\int d\omega\left(-\frac{\partial n_F}{\partial\omega}\right)\frac{1}{\Gamma(\omega)} ,
+\end{equation*}
+which is Eq.~\eqref{eq:rho}. For a Dirac cone with degeneracy $g$, $N\overline{v_x^2}=gE_F/(4\pi\hbar^2)$, so $\mathcal K=8\pi\hbar/(ge^2E_F)$ multiplies a rate $\Gamma$ in energy units. The transport rate is $\hbar/\tau_{\rm tr}=2/\langle1/\Gamma\rangle$, and with $\Gamma=\pi\langle|V|^2\rangle A_f$ and the form of $A_f$ in Sec.~\ref{sec:entropy} it equals $C_b\lambda_d\kB T$ with $C_b=\pi/\langle1/\phi\rangle$. With the Dirac mass $m^*=E_F/v^2$ and $N_d=gm^*/2\pi\hbar^2$ per area, the Drude form $\partial\rho/\partial T=m^*\kB\alpha_d/n_de^2\hbar$ gives $\gamma_{b,d}\alpha_d=(\pi g/6)\,\kB e^2n_d\,(\partial\rho/\partial T)/\hbar$, in which $m^*$ cancels.
+
+\section{Free energy of the dial, the two-channel identity and the ceiling}\label{app:bound}
+
+At order $\langle|V|^2\rangle$ the linked-cluster expansion of the free energy has a single term, a Dirac propagator closed by the full flat-band propagator, $\Delta\Omega=\langle|V|^2\rangle\,\kB T\sum_n\sum_{\bm k}G_d(\bm k,i\omega_n)G_f(i\omega_n)$. All flat-band interactions are inside $G_f$, and the change of $G_f$ itself does not enter at this order because the flat band's Luttinger-Ward functional is stationary. For a flat Dirac density of states $N_d$ of half-width $\Lambda$, $\sum_{\bm k}G_d=-i\pi N_d\,{\rm sgn}\,\omega_n$, and with the spectral representation of $G_f$ the Matsubara sum gives $\kB T\sum_n|\omega_n|/(\omega_n^2+\varepsilon^2)=\pi^{-1}[\ln(\Lambda/2\pi\kB T)-{\rm Re}\,\psi(\frac12+i\varepsilon/2\pi\kB T)]$, which is Eq.~\eqref{eq:Omega}.
+
+Write $A_f=c\,\kB T\,\phi(\varepsilon/\kB T)$ with $c=\lambda_f/2\Delta^2$ and $\phi=|x|+c'+\delta\phi$, $\delta\phi$ integrable. The term $|x|$ alone, a temperature-independent weight $c|\varepsilon|$, gives the Dirac self-energy $\partial_\omega{\rm Re}\,\Sigma_d=-2\langle|V|^2\rangle c\ln(\Lambda/|\omega|)$, so $\lambda_d=2\langle|V|^2\rangle c=Y\lambda_f$, and its free energy gives the corresponding logarithm $\gamma_{b,d}\lambda_d$ in $C/T$. The constant $c'$ contributes a term linear in $T$ up to corrections of order $\kB T/\Lambda$, and no logarithm. The excess contributes $-N_d\langle|V|^2\rangle c\,(\kB T)^2[I_0\ln(\Lambda/2\pi\kB T)-I_1]$, with $I_0=\int dx\,\delta\phi$ and $I_1$ a constant, and hence a logarithm $2N_d\langle|V|^2\rangle cI_0\kB^2$ in $C/T$. Dividing by $\gamma_{b,d}\lambda_d$ gives Eq.~\eqref{eq:bdial}.
+
+When the flat band's rate comes from a local bath, extend $w$ to an odd function $\chi(y)={\rm sgn}(y)\,w(|y|)$; then $\phi(x)=\int dy\,\chi(y)[n_B(y)+n_F(y-x)]$, which is Eq.~\eqref{eq:phi}. Differentiating, $\phi'(x)=\int dy\,\chi(y)\,F(x-y)$ with $F(x)=1/4\cosh^2(x/2)$, a Fermi-window average of the bath spectrum. Since $\phi-|x|-c'$ decays faster than $1/|x|$, integrating by parts gives $I_0=-\int dx\,x\,[\phi'(x)-{\rm sgn}\,x]$. Split $\chi={\rm sgn}\,y+(\chi-{\rm sgn}\,y)$. The first part gives $\int dy\,{\rm sgn}(y)F(x-y)=\tanh(x/2)$, and $-\int dx\,x\,[\tanh(x/2)-{\rm sgn}\,x]=\pi^2/3$. The second part, with $\int dx\,F=1$ and $\int dx\,xF(x-y)=y$, gives $-\int dy\,y\,[\chi(y)-{\rm sgn}\,y]=2\int_0^\infty dy\,y\,[1-w(y)]=2I_w$. Therefore
+\begin{equation}
+I_0=\frac{\pi^2}{3}+2I_w ,
+\label{eq:I0Iw}
+\end{equation}
+and $b_{\rm dial}=1+3I_0/\pi^2=2(1+3I_w/\pi^2)=2b$, which is Eq.~\eqref{eq:two}. The derivation uses only a convergent $I_w$; it holds for any floor and any spectral shape. Numerically the ratio $b_{\rm dial}/b$ equals 2.000 for conformal, gapped, error-function, linear-ramp and squared-tanh spectra and for $\tanh(y/2s)$ at three widths. For the self-damped field, $w$ depends on $T$ beyond the scaling variable, $1-w\approx2m(T)/\pi\Omega$ up to the field's bandwidth $E_L$, and $I_w\simeq(2m/\pi\kB T)E_L/\kB T$ diverges as $T\to0$. Evaluating Eq.~\eqref{eq:Omega} with the flat-band rate built from the large-$M$ saddle of Ref.~\cite{SkrgicStojkovic2026}, including the temperature dependence of $m$, gives a field-induced $C/T$ whose logarithmic derivative varies by two orders of magnitude between $\kB T/E_L=10^{-5}$ and $10^{-2}$ and changes sign when the flat-band cutoff is moved from $3E_L$ to $10E_L$.
+
+If $\chi$ is non-decreasing, $\phi''=\int dy\,\chi'(y)\,F(x-y)\ge0$, so $\phi$ is convex and lies above both asymptotes, $\phi(x)\ge|x|+c'$, with $c'=\int_0^\infty dy\,[w(y)\coth(y/2)-1]$. For the conformal bath the integrand vanishes identically; for $w=\tanh(y/2s)$ the floor is $+1.57$ at $s=1/2$ ($\beta=3.14$) and $-2.0$ at $s=2$ ($\beta=1.14$).
+
+For $c'=0$ the admissible weights are $\phi\ge|x|$ with $I_0$ finite. At fixed $I_0$, which fixes $b_{\rm dial}$, maximizing $C_b$ means minimizing $\langle1/\phi\rangle$, a convex functional, under one linear constraint and the pointwise bound. The Karush-Kuhn-Tucker conditions give the unique minimizer $\phi^*=\max(|x|,\mu\sqrt{F})=\max(|x|,k/2\cosh\frac x2)$, with $k$ fixed by $I_0$. Along this family $Q_{\rm dial}(k)$ has a single maximum, $3.234$ at $k=2.83$, where $\phi^*$ meets $|x|$ at $x_c=1.19$ and $b_{\rm dial}=1.54$, $C_b=4.97$. This relaxed problem ignores convexity, and $\phi^*$ is concave near $x=0$. The realizable problem uses the step decomposition. For $\chi_s(y)={\rm sgn}(y)\,\theta(|y|-s)$, $\phi_s'(x)=1-n_F(x-s)-n_F(x+s)$, $\phi_s(0)=2\ln\coth(s/2)$ and the floor is $c'_s=-2\ln(1-e^{-s})-s$, which vanishes at $e^{-s_0}=(3-\sqrt5)/2$. A mixture $\int ds\,p(s)\chi_s$ has $\phi=\int ds\,p\,\phi_s$, floor $\int ds\,p\,c'_s$ and $I_0=\int ds\,p\,J_s$ with $J_s=\int dx\,(\phi_s-|x|-c'_s)$. Maximizing Eq.~\eqref{eq:Qdial2} over $p\ge0$ with unit weight and zero floor, from 40 random starts on a grid of 130 steps, always returns the single step at $s_0$, with $Q_{\rm dial}=2.734$, $b_{\rm dial}=2.282$ and $C_b=6.238$; the conformal bath, $p=\frac12{\rm sech}^2(s/2)$, gives $2.457$. Faster baths have $c'<0$; a random search over 40\,000 such mixtures stays below 2.72, approaching 2.73 only as $c'\to0$, and the relaxed ceiling falls to 2.34 at $c'=-0.5$, so the numerical ceiling holds for all $c'\le0$; the relaxed maximum 3.23 is a strict upper bound. In the dirty limit, $C_b=\pi\langle\phi\rangle$ and $b_{\rm dial}$ are both linear in $p$, so $Q_{\rm dial}$ is a ratio of linear functions and its maximum lies at a vertex; it is the same single step, with $Q_{\rm dial}=2.96$, and here the ceiling is exact. For $c'>0$ the relaxed construction with $|x|$ replaced by $|x|+c'$ gives the ceilings quoted in Sec.~\ref{sec:entropy}. The scripts are available at~\cite{SkrgicMATTGcode}.
+
+\section{Details of the data analysis}\label{app:data}
+
+The D3 curves were colour-tracked on the native raster of Supplemental Fig.~S15b of Ref.~\cite{Zhang2026PRL} at 600~dpi, outliers were removed by iterative robust smoothing, and the axis calibration was checked against the tick marks. Below 12~K the traces at 0.10, 0.14 and 0.38~V/nm overlap their neighbours, so all fits start at 12~K. Two independent digitizations agree to 0.2-0.6~$\Omega$/K in slope. The curves are at positive fields only.
+
+Table~\ref{tab:shapes} lists shared one-parameter profiles fitted to the seven curves at $D\geq0.14$~V/nm. The data penalize broad profiles such as $x/(1+x)^2$ or $\ln(1+x)/(1+x)$ and reject a monotonic saturating one. Letting the width grow as $T^n$ gives $n=1.1\pm0.1$ across fit windows. A local quadratic places the maximum at 58-61~K for every field from 0.20 to 0.38~V/nm; at 0.14~V/nm it lies at 71~K, which the field-independent background accounts for.
+
+\begin{table}[t]
+\caption{Shared one-parameter profiles $F(T/T_s)$ fitted to the seven curves at $D\geq0.14$~V/nm, 12-78~K, with a free offset and amplitude per curve (15 parameters). A shared sixth-order polynomial profile gives 7.5~$\Omega$.}
+\label{tab:shapes}
+\begin{ruledtabular}
+\begin{tabular}{lcc}
+profile & $T_s$ (K) & rms ($\Omega$)\\
+\hline
+$\tanh(x)/(1+x^2)^{1/2}$ & 54.9 & 7.7\\
+$x/(1+x^2)$, Eq.~\eqref{eq:F} & 57.8 & 8.0\\
+$x\,e^{-x}$ & 58.3 & 8.5\\
+$x/(1+x^2)^{3/4}$ & 42.4 & 11.0\\
+$x/(1+x)^2$ & 61.6 & 14.0\\
+$\ln(1+x)/(1+x)$ & 36.8 & 15.9\\
+$x/(1+x)$ (no maximum) & 1 & 31.4\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The slope errors combine the fit scatter and the spread over fit windows between 12-30 and 14-34~K; the window spread is correlated between fields, so $\chi^2=2.9$ for 5 degrees of freedom is not a strict goodness of fit. A linear law $a+c|D|$ gives $\chi^2=23$ against 2.9 and needs a negative zero-field slope. With the four-parameter law $R=R_{\rm el}+W_2(D^2+D_0^2)F(T/T^*)$ fitted to the five curves at $D\geq0.20$~V/nm, a single shared $R_{\rm el}=0.633$~k$\Omega$ gives 17~$\Omega$ rms and separate offsets give 6.6~$\Omega$; with the law held fixed the offsets lie between 0.61 and 0.65~k$\Omega$ while the inelastic amplitude grows by a factor of 2.4-2.7. With amplitudes free, one shared offset fits the five curves at 9.8~$\Omega$ rms against 4.6~$\Omega$ with free offsets. Extrapolated to $D=0.14$ and 0.10~V/nm, the amplitude factors are 1.01 and 1.11 when the law is fixed by all five high-field curves and between 0.95 and 1.21 when either end curve is left out; the offsets are 0.47 and 0.36~k$\Omega$. The raw resistance at 5~K drops in the same way, from 0.73-0.86~k$\Omega$ at 0.20-0.30~V/nm to 0.58~k$\Omega$ at 0.14~V/nm.
+
+The exact thermal average, Eq.~\eqref{eq:rho}, is a harmonic mean, which is not linear in $\langle|V|^2\rangle$ when $g$ depends on $\omega$; it generates a $D^4$ term and moves the maximum away from $\Delta/\kappa$. Table~\ref{tab:synthetic} evaluates it on synthetic curves with $-{\rm Im}\,\Sigma_f=\kappa[\omega^2+(\pi\kB T)^2]^{1/2}/\pi$, with and without its marginal real part. The quadratic law holds to better than 1\% for symmetric weight with $\kappa\gtrsim1$. A single level does not reach it for $\kappa=1$-2: it gives a quartic share of $-5$ to $-14\%$ without the real part and $-12$ to $-21\%$ with it, and moves the maximum to 24-43~K. At $\kappa=0.5$ the maximum falls below 20~K, inside the slope window. With the marginal real part, the fit to the data runs to $\kappa\approx30\pm20$; the real part, which scales with $\kappa$ like the width, then keeps $g$ frequency dependent, so the maximum sits near $0.74\,\Delta/\kappa$ rather than at $\Delta/\kappa$. The maximum of the symmetric fit without a real part lies at 56.7~K against $\Delta/\kappa=71$~K, so $\Delta$ is read from the exact fit rather than from $\kappa\kB T^*$.
+
+\begin{table}[t]
+\caption{Exact thermal average of Eq.~\eqref{eq:rho} on synthetic curves with $W=17.4(D^2+0.16^2)$~k$\Omega$, $R_{\rm el}=0.6$~k$\Omega$ and $\Delta=\kappa\kB\times57.8$~K, analysed like the data. Quartic share: the $D^4$ term of a fit $a+cD^2+eD^4$ to the 12-32~K slopes, at $D=0.38$~V/nm. $T_{\max}$: position of the resistance maximum. ${\rm Re}\,\Sigma_f$ is the Kramers-Kronig partner of ${\rm Im}\,\Sigma_f$, cut off at $\omega_c=1500$~K. $^{a}$The maximum lies inside the 12-32~K window, so the slope is negative and the quartic share is not defined.}
+\label{tab:synthetic}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+flat-band level(s) & $\kappa$ & quartic & $T_{\max}$ (K)\\
+\hline
+single, marginal ${\rm Re}\,\Sigma_f$ & 0.5 & ---$^{a}$ & 16\\
+single, no ${\rm Re}\,\Sigma_f$ & 1 & $-14\%$ & 31\\
+single, marginal ${\rm Re}\,\Sigma_f$ & 1 & $-21\%$ & 24\\
+symmetric $\pm\Delta$ & 1 & $-0.6\%$ & 29\\
+single, no ${\rm Re}\,\Sigma_f$ & 2 & $-5\%$ & 42\\
+single, marginal ${\rm Re}\,\Sigma_f$ & 2 & $-12\%$ & 31-34\\
+symmetric $\pm\Delta$ & 2 & $+0.1\%$ & 40\\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+The exact thermal average favors symmetric weight. Fitting the exact Eq.~\eqref{eq:rho} to the five curves at $D\geq0.20$~V/nm, with a shared elastic rate and shared $\kappa$ and $\Delta$, a single flat level reaches 12.5-14.3~$\Omega$ rms only by sending $D_0\to0$ and building a $-22$ to $-24\%$ quartic term out of the thermal average, and it then misses the inelastic parts of the two lowest fields by factors of 1.2-1.8. Symmetric weight at $\pm\Delta$ gives 16.4-16.6~$\Omega$, a quartic share below 1\%, $D_0=0.146$-$0.155$~V/nm, and the two lowest fields within 10-22\%. The low-field curves therefore favor the particle-hole-symmetric weight expected near $\nu=2$, with a flat-band width $\kappa\gtrsim3$. Without a real part of $\Sigma_f$ the fit gives $\kappa=3.2\pm0.2$ and $\Delta=225\pm13$~K (19~meV). With the marginal real part, $\kappa$ and $\Delta$ prefer larger values and are not pinned, so 19~meV is a lower bound on $\Delta$. Different treatments of a small field-independent background give $D_0=0.10$-$0.18$~V/nm (below), and we take $D_0=0.15\pm0.03$~V/nm.
+
+The elastic and inelastic parts move separately. A change in the number of Dirac carriers rescales the whole Matthiessen sum by a $D$-dependent factor, which bends the temperature-linear slope away from $D^2$ and, for charged scatterers, moves the elastic part too; a field that acts on a scattering rate adds $D^2$ to the inelastic part alone. With amplitude and offset both free per curve (Fig.~\ref{fig:slopes}b), the elastic offset stays within 5\% from 0.20 to 0.30~V/nm and falls by 8 and 22\% at 0.34 and 0.38~V/nm, where the low-temperature traces are least reliable, while the amplitude grows 2.6-fold. In $R=\mathcal K(\Gamma_c+\Gamma_{\rm in})$ with $\mathcal K\propto1/E_F$, charged impurities give $R_{\rm el}\propto1/n_d$, so a constant offset holds $n_d$ to a few percent; short-range scatterers give an offset independent of $n_d$. If the rate is borrowed, the inelastic part tests the number in either case, because that rate does not depend on $n_d$ and $R_{\rm in}\propto\mathcal K(D)\langle|V|^2\rangle$. Extrapolated to $D=0.14$ and 0.10~V/nm, the law predicts the inelastic parts to within about 20\%, while the elastic offsets lie 25-45\% below the high-field value. Equation~\eqref{eq:V} does not produce that drop. It sits where the offset is most degenerate with the background and where superconducting fluctuations may enter the low-temperature resistance, so we read it only as a second sign that the two parts move independently. Together with the bound on the quartic term, the inelastic part limits any change of $\mathcal K$ to 10-20\% over the whole set.
+
+The data also bound self-doping. In the reading of Ref.~\cite{LiangZhaoZhang2026}, $D$ shifts the Dirac cone by an amount $\propto D^2$ at small field, so the leading field dependence is quadratic there too, and the $D^2$ law alone cannot separate the two. What separates them is the carrier factor. A law in which the Dirac pocket empties at a field $D_c$, $a/(1-D^2/D_c^2)^2$, gives $\chi^2=168$, and the quartic bound requires $D_c\gtrsim1.2$~V/nm, a change of $\mathcal K$ below about 10\% at 0.38~V/nm. Only a $\mathcal K$ that itself grows as $1+D^2/D_0^2$, with $1/E_F$ rising fivefold between 0.10 and 0.38~V/nm, reproduces the slope law at a constant elastic part. Such a change is possible in principle: at $\nu=3$ the same experiment finds the Fermi level reaching the Dirac point near $D\approx0.31$~V/nm and a reconstructed Fermi surface above about 0.43~V/nm~\cite{Zhang2026PRL}. The Dirac oscillation frequency at $\nu=2.1$ would decide it. Carriers doped into the flat band would also change its entropy by $(\partial S/\partial\nu)\,\delta\nu$, whereas admixture leaves it fixed to order $N_d/N_f$.
+
+The other readings fit worse. A Kondo coupling $J\propto D^2$ between Dirac carriers and flat-band moments would move a coherence scale exponentially, while $T^*$ stays within 3~K as the amplitude grows 2.4-2.7-fold; its Born-level slope $\propto D^4$ fits with rms 1.9 against 0.3~$\Omega$/K. Since the Dirac density of states is small, any Kondo scale the Dirac carriers generate is exponentially small, and a lattice coherence scale set by the flat band is what Eq.~\eqref{eq:F} describes. Phonon scattering with a $D$-dependent Dirac mass gives $a(1+\kappa D^2)^2$, with $\chi^2=60$, and no field-independent maximum; phonons do give a large linear resistivity in magic-angle bilayers~\cite{Polshyn2019,WuHwangDasSarma2019}, while terahertz photoresistance points to electron-electron scattering in the linear regime near the magic angle~\cite{Shilov2026}. A van Hove crossing would put a peak in the slope as a function of $D$, as in twisted double bilayer graphene~\cite{Chu2022TDBG}, and none appears up to 0.38~V/nm. A field-dependent parallel conductance would rescale the temperature-dependent part together with the offset, which the low-field curves exclude in the same way as a change of $\mathcal K$.
+
+The two lowest-field curves keep rising above $T^*$ (Fig.~\ref{fig:collapse}b). A field-independent monotonic contribution, from phonon scattering of the Dirac carriers or a parallel channel, does this, because its relative weight is largest where $W$ is smallest. A shared linear term $bT$ in the eight-curve fit with free offsets lowers the rms from 14.2 to 10.2~$\Omega$, and the residuals of the two lowest curves from 23 and 17 to 11 and 8~$\Omega$, with $b=1.8$~$\Omega$/K, $T^*=52.6$~K and $D_0=0.104$~V/nm. Restricted to $D\geq0.20$~V/nm the term is small, $b=0.27\pm0.04$~$\Omega$/K, and $D_0=0.136$~V/nm. A field-independent background competes with the $D_0^2$ term, since both are field-independent parts of the temperature dependence. The treatments span $D_0=0.10$-$0.18$~V/nm (slopes 0.129, profile with background 0.104-0.136, exact average 0.146-0.155, four-parameter law 0.184). The total zero-field slope is not affected by this degeneracy, because the slopes at 0.10 and 0.14~V/nm are measured: $D_0=0.10$ or 0.18~V/nm with the slope at 0.30~V/nm held fixed would miss the 0.14~V/nm slope by 2.7 and 4.7 standard deviations. The share of the zero-field slope carried by the admixture lies between about 1.8 and 3.4~$\Omega$/K, and a curve at $D=0$ would fix it.
+
+If the mirror-breaking field $h$ were smooth on the scale of $\ell\approx\hbar v/\Gamma\sim100$~nm, the sample would be a network of local resistivities $R_{\rm el}+W_2|D+h(\bm r)|^2F$. A two-dimensional Bruggeman effective medium with complex Gaussian $h$ lowers the 12-32~K slopes by 13-18\%, which the fitted amplitude absorbs, leaves the apparent $D_0$ unchanged to 2\%, and adds a quartic share of $+8\%$ at 0.38~V/nm. The measured quartic share, $-6\pm10\%$, is 1.4 standard deviations away, so the data slightly favor mirror breaking that is short-ranged on the scale of the mean free path.
+
+Device D1 ($\theta=1.52^\circ$) appears only as colour maps of $R_{xx}(\nu,T)$ at $D=0$, 0.1, 0.2 and 0.3~V/nm (Supplemental Fig.~S4 of Ref.~\cite{Zhang2026PRL}). It is insulating-like at $\nu=2.1$ for $D\geq0.1$, where a field-tuned correlated state can change the flat band itself, so it lies outside the regime treated here. At $\nu=2.3$-2.5, windows starting at 12~K favour $p=2$ with $D_0=0.12$-$0.16$~V/nm, windows starting at 15-20~K favour $p=1$, and the maximum moves from about 70 to 50~K between $D=0.1$ and 0.3; in D3 a field-independent background reproduces a moving raw maximum, so this is not by itself evidence against Eq.~\eqref{eq:factor}. The Dirac cyclotron mass of D1 at $\nu=3$ rises by 60\% between $D=0$ and 0.2~V/nm while the pocket shrinks; a shrinking cone of fixed velocity would lower the mass, so the velocity is renormalized in the direction of Eq.~\eqref{eq:mass}. The rise is larger than the 10-30\% that $1+Y$ gives, possibly because the D1 pocket at $\nu=3$ approaches depletion.
+
+\end{document}

@@ -2,14 +2,14 @@
 
 D. Škrgić and D. Stojkovic, University at Buffalo.
 
-This folder reproduces every number, table and figure in the paper from the published data. Run the scripts from this folder:
+This folder reproduces every number, table and figure in the paper from the published data. The paper itself (tex, bib and figures) is in `paper/`. Run the scripts from this folder:
 
 ```
 pip install -r requirements.txt
 bash run_all.sh
 ```
 
-`run_all.sh` runs the scripts in order. Each script's printed output goes to `outputs/<script>.txt` and every figure goes to `figures/`. `17_sharp_bound.py` takes about 10 minutes; each of the others takes under two minutes. A few scripts write `.npy` files that later scripts read, so keep the order (see "Dependencies" below).
+`run_all.sh` runs the scripts in order. `python3 check_numbers.py` then checks every number printed in `paper/mattg_dial_prb_v9.tex` against the outputs; the few numbers that are inputs (a grant number, two values quoted from Zhang et al.) are listed with the reason in `check_numbers_inputs.txt`. Each script's printed output goes to `outputs/<script>.txt` and every figure goes to `figures/`. `17_sharp_bound.py` takes about 10 minutes; each of the others takes under two minutes. A few scripts write `.npy` files that later scripts read, so keep the order (see "Dependencies" below).
 
 ## Data
 
@@ -17,12 +17,13 @@ bash run_all.sh
 
 - `S15b_D3_nu2.1_digitized.csv`: all eight curves, colour-matched at 600 dpi. Columns are D (V/nm), T (K), R (kΩ). The D = 0.10, 0.14 and 0.38 V/nm traces are unreliable below about 12 K because the curves overlap there.
 - `S15b_D0.10_redigitized.csv`: the D = 0.10 V/nm curve, colour-tracked a second time from the embedded raster. Columns are T (K), R (kΩ).
+- `S4_D1_nu2.3.csv`, `S4_D1_nu2.4.csv`, `S4_D1_nu2.5.csv`: device D1 (1.52°) at D = 0, 0.1, 0.2, 0.3 V/nm, read from the colour maps of Supplemental Fig. S4. Columns are D (V/nm), T (K), R (kΩ). Used only in Appendix D.
 
 The analysis uses 12–78 K. `common.py` loads and cleans the curves and holds the exact Kubo model.
 
 ## Scripts and where they enter the paper
 
-### Resistance data (Sec. 5 and Appendix D)
+### Resistance data (Sec. V and Appendix D)
 
 | script | what it gives |
 |---|---|
@@ -38,32 +39,36 @@ The analysis uses 12–78 K. `common.py` loads and cleans the curves and holds t
 | `10_rank_maximum_exponent.py` | rank-one test through the maximum, per-curve position of the maximum, width exponent n |
 | `11_maximum_with_background.py` | how a field-independent background moves the apparent maximum at low field |
 | `12_effective_medium.py` | smooth mirror-breaking disorder: 2D Bruggeman effective medium and its quartic share |
+| `21_D1_windows.py` | device D1: field collapse for different fit windows (D₀ = 0.12-0.16 V/nm for windows from 12 K) and the position of the maximum |
 
-### Entropy and the bound (Sec. 3 and Appendix C)
+### Entropy and the ceiling (Sec. III and Appendix C)
 
 | script | what it gives |
 |---|---|
 | `13_bdial_check.py` | numerical check of b_dial = 1 + 3I₀/π² from the O(V²) free energy |
 | `14_relaxed_bound.py` | the relaxed bound Q_dial ≤ 3.23 at b_dial = 1.54 (keeping only φ ≥ \|x\|) |
 | `15_excess_sign.py` | when the thermal excess φ − \|x\| is non-negative (monotonic against peaked baths) |
-| `16_high_energy_floor.py` | a high-energy floor c′ adds no logarithm; the relaxed ceiling as a function of c′ |
-| `17_sharp_bound.py` | the sharp bound over realizable flat bands (step mixtures, zero floor): Q_dial ≤ 2.73 |
+| `16_high_energy_floor.py` | a high-energy floor c′ adds no logarithm; the relaxed ceiling as a function of c′; floor and β for tanh(y/2s) |
+| `17_sharp_bound.py` | the numerical ceiling over realizable flat bands (step mixtures, zero floor): Q_dial ≤ 2.73 |
 | `18_golden_gap.py` | the maximizing single gap at 2 ln[(1+√5)/2] k_BT: C_b = 6.24, b_dial = 2.28; conformal 2.457 |
-| `19_negative_floor.py` | the ceiling also holds for baths slower than conformal (c′ < 0) |
+| `19_negative_floor.py` | the ceiling also holds for baths with a negative floor (c′ < 0) |
+| `20_elastic_limit.py` | elastic scattering: C_b between the clean (π/⟨1/φ⟩) and dirty (π⟨φ⟩) limits; conformal Q_dial 2.46 → π³/12 = 2.58; ceiling 2.73 → 2.96, exact in the dirty limit; Q_dial = 2.46-2.55 for the R_el/R_in of device D3 |
 
-### Direct solve, exact in the hybridization (Sec. 3)
+### Direct solve, exact in the hybridization (Sec. III)
 
 `direct_solve/` solves the Dirac carriers hybridized with two flat levels at ±Δ, exactly in V, with the flat-band self-energy from a fixed conformal bath. It checks that transport is exactly linear in ⟨|V|²⟩ and sizes the beyond-O(V²) part of the field-induced logarithm in C/T. Run `python3 nl3.py` inside `direct_solve/`; it writes `nl3.json`. `RESULTS.md` there gives the model, the parameters and the table. This folder is not part of `run_all.sh`.
 
 ### Figures
 
+Figures are numbered as in the paper; the file names are the ones the tex includes.
+
 | script | figure |
 |---|---|
-| `fig1_schematic.py` | Fig. 1, schematic with the rate-not-number test and the Q_dial gauge |
-| `fig2_fig3.py` | Fig. 2 (the eight curves and their collapse), Fig. 3 (slopes; elastic against inelastic parts) |
-| `kw_dial.py` | the Kadowaki-Woods-type plot with device D3 as a band (Sec. 4); writes `outputs/kw_dial_numbers.json` |
-| `fig4_map.py` | Fig. 4, the (β, η) map with device D3 as a band; reads `outputs/kw_dial_numbers.json` |
-| `fig5_bound.py` | Fig. 5, Q_dial against b_dial for random realizable flat bands, with the 2.73 maximum and the relaxed envelope |
+| `fig1_schematic.py` | Fig. 1 (`fig1_schematic.pdf`), the schematic |
+| `fig5_bound.py` | Fig. 2 (`fig5_bound.pdf`), Q_dial against b_dial for random realizable flat bands, with the 2.73 maximum and the relaxed envelope |
+| `kw_dial.py` | writes `outputs/kw_dial_numbers.json` and Fig. 4 (`fig_kw_dial.pdf`), the Kadowaki-Woods-type plot with device D3 as a band |
+| `fig4_map.py` | Fig. 3 (`fig4_map.pdf`), the (β, η) map with device D3 as a band; reads `outputs/kw_dial_numbers.json` |
+| `fig2_fig3.py` | Fig. 5 (`fig2_collapse.pdf`, the eight curves and their collapse) and Fig. 6 (`fig3_slopes.pdf`, slopes; elastic against inelastic parts) |
 
 ## Dependencies between scripts
 
@@ -75,4 +80,6 @@ The analysis uses 12–78 K. `common.py` loads and cleans the curves and holds t
 
 ## Notation
 
-κ is the Planckian coefficient of the flat band, Γ_f = κ k_B T. Δ is the flat-band level offset, and T* = Δ/κk_B in the zero-frequency profile. D₀ sets the field-independent mirror breaking, ⟨|V|²⟩ ∝ D² + D₀². φ(x) is the flat-band rate in units of k_B T as a function of x = ε/k_B T. b_dial and Q_dial = C_b/b_dial are defined in Sec. 3. Resistances are in kΩ and slopes in Ω/K.
+κ is the Planckian coefficient of the flat band, Γ_f = κ k_B T. Δ is the flat-band level offset, and T* = Δ/κk_B in the zero-frequency profile. D₀ sets the field-independent mirror breaking, ⟨|V|²⟩ ∝ D² + D₀². φ(x) is the flat-band rate in units of k_B T as a function of x = ε/k_B T. b_dial and Q_dial = C_b/b_dial are defined in Sec. III. Resistances are in kΩ and slopes in Ω/K.
+
+Claude (Anthropic) assisted with building this repository.

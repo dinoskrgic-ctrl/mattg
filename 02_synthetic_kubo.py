@@ -9,7 +9,7 @@ Ds=np.array([0.10,0.14,0.20,0.24,0.27,0.30,0.34,0.38])
 w=np.linspace(-1500,1500,30001)
 def g(T,kappa,Delta,real,sym):
     Gf=kappa*np.sqrt(w**2+(np.pi*T)**2)/np.pi
-    Re= -(2*kappa/np.pi**2)*w*np.log(np.sqrt(w**2+(np.pi*T)**2)/1500.) if real else 0*w  # marginal KK partner, cutoff 1500 K
+    Re= +(2*kappa/np.pi**2)*w*np.log(np.sqrt(w**2+(np.pi*T)**2)/1500.) if real else 0*w  # marginal KK partner, cutoff 1500 K
     out=0
     for s in ((+1,-1) if sym else (+1,)):
         out=out+ Gf/((w-s*Delta-Re)**2+Gf**2)

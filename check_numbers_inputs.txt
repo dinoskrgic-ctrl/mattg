@@ -1,0 +1,5 @@
+# Numbers in the paper that are not outputs of this package, with the reason.
+2310363 NSF grant number (acknowledgments)
+0.43 literature: reconstructed Fermi surface above about 0.43 V/nm at nu = 3 (Zhang et al. PRL 137, 046301)
+1.52 literature: twist angle of device D1 (Zhang et al.)
+45 derived from 06_four_parameter_law.txt: elastic offsets 0.467 and 0.356 kOhm against 0.633 kOhm lie 26% and 44% below (quoted as 25-45%)
